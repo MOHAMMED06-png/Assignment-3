@@ -1,0 +1,159 @@
+#task part1
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Class that stores a date and prints it in three different forms
+class Date
+{
+private:
+    int month;
+    int day;
+    int year;
+
+public:
+    // Default constructor: 1/1/2000
+    Date() : month(1), day(1), year(2000) {}
+
+    // Mutators with input validation
+    bool setMonth(int m)
+    {
+        if (m < 1 || m > 12) return false;
+        month = m;
+        return true;
+    }
+
+    bool setDay(int d)
+    {
+        if (d < 1 || d > 31) return false;
+        day = d;
+        return true;
+    }
+
+    void setYear(int y) { year = y; }
+
+    // Helper: month number -> month name
+    string getMonthName() const
+    {
+        const string names[12] = {"January", "February", "March", "April",
+                                  "May", "June", "July", "August",
+                                  "September", "October", "November", "December"};
+        return names[month - 1];
+    }
+
+    // Form 1: 12/25/2012
+    void printForm1() const { cout << month << "/" << day << "/" << year << endl; }
+
+    // Form 2: December 25, 2012
+    void printForm2() const { cout << getMonthName() << " " << day << ", " << year << endl; }
+
+    // Form 3: 25 December 2012
+    void printForm3() const { cout << day << " " << getMonthName() << " " << year << endl; }
+};
+
+int main()
+{
+    Date d;
+    int m, dy, y;
+
+    // Keep asking until a valid month is entered
+    do {
+        cout << "Enter month (1-12): ";
+        cin >> m;
+    } while (!d.setMonth(m));
+
+    // Keep asking until a valid day is entered
+    do {
+        cout << "Enter day (1-31): ";
+        cin >> dy;
+    } while (!d.setDay(dy));
+
+    cout << "Enter year: ";
+    cin >> y;
+    d.setYear(y);
+
+    cout << "\nThe date in different forms:\n";
+    d.printForm1();
+    d.printForm2();
+    d.printForm3();
+
+    return 0;
+}
+
+task1 part2
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Employee
+{
+private:
+    string name;
+    int idNumber;
+    string department;
+    string position;
+
+public:
+    // Default constructor
+    Employee() : name(""), idNumber(0), department(""), position("") {}
+
+    // Constructor with name and ID only
+    Employee(string n, int id) : name(n), idNumber(id), department(""), position("") {}
+
+    // Constructor with all values
+    Employee(string n, int id, string dept, string pos)
+        : name(n), idNumber(id), department(dept), position(pos) {}
+
+    // Mutators
+    void setName(string n)       { name = n; }
+    void setIdNumber(int id)     { idNumber = id; }
+    void setDepartment(string d) { department = d; }
+    void setPosition(string p)   { position = p; }
+
+    // Accessors
+    string getName() const       { return name; }
+    int getIdNumber() const      { return idNumber; }
+    string getDepartment() const { return department; }
+    string getPosition() const   { return position; }
+};
+
+// Prints one employee as a row
+void displayEmployee(const Employee &e)
+{
+    cout << e.getName() << "\t\t" << e.getIdNumber() << "\t\t"
+         << e.getDepartment() << "\t\t" << e.getPosition() << endl;
+}
+
+int main()
+{
+    Employee emp1("Susan Meyers", 47899, "Accounting", "Vice President");
+    Employee emp2("Mark Jones", 39119, "IT", "Programmer");
+    Employee emp3("Jay Rogers", 81447, "Manufacturing", "Engineer");
+
+    // Demonstrate the other constructors + mutators
+    Employee emp4("Lionel Messi", 52362);
+    emp4.setDepartment("HR");
+    emp4.setPosition("Manager");
+
+    Employee emp5;
+    emp5.setName("Roger Federer");
+    emp5.setIdNumber(54124);
+    emp5.setDepartment("Finance");
+    emp5.setPosition("Auditor");
+
+    cout << "Name\t\tID Number\tDepartment\tPosition\n";
+    cout << "-----------------------------------------------------------\n";
+    displayEmployee(emp1);
+    displayEmployee(emp2);
+    displayEmployee(emp3);
+    displayEmployee(emp4);
+    displayEmployee(emp5);
+
+    return 0;
+}
+
+
+
+
